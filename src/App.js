@@ -3,6 +3,7 @@ import Header from "./component/Header";
 import Footer from "./component/Footer";
 import Items from "./component/items";
 import Categories from "./component/Categories";
+import ShowFullItem from "./component/ShowFullItem";
 
 class App extends React.Component {
   constructor(props) {
@@ -92,21 +93,41 @@ class App extends React.Component {
           price: 4590,
         },
       ],
+      showFullItem: false,
+      fullItem: {},
     };
     this.state.currentItems = this.state.items;
     this.addToOrder = this.addToOrder.bind(this);
     this.deleteOrder = this.deleteOrder.bind(this);
     this.chooseCategory = this.chooseCategory.bind(this);
+    this.onShowItem = this.onShowItem.bind(this);
   }
   render() {
     return (
       <div className="wrapper">
         <Header orders={this.state.orders} onDelete={this.deleteOrder} />
         <Categories chooseCategory={this.chooseCategory} />
-        <Items items={this.state.currentItems} onAdd={this.addToOrder} />
+        <Items
+          onShowItem={this.onShowItem}
+          items={this.state.currentItems}
+          onAdd={this.addToOrder}
+        />
+
+        {this.state.showFullItem && (
+          <ShowFullItem
+            item={this.state.fullItem}
+            onAdd={this.addToOrder}
+            onShowItem={this.onShowItem}
+          />
+        )}
         <Footer />
       </div>
     );
+  }
+
+  onShowItem(item) {
+    this.setState({ fullItem: item });
+    this.setState({ showFullItem: !this.state.showFullItem });
   }
 
   chooseCategory(category) {
